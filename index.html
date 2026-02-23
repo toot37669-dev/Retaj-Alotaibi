@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>EventGO | Live The Experience</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+/* COLOR PALETTE
+Charcoal: #1E1E2F
+Neon Blue: #00BFFF
+Lime: #A4FF3F
+Light Text: #EAEAEA
+*/
+
+body{
+    margin:0;
+    font-family:Arial;
+    background:#1E1E2F;
+    color:#EAEAEA;
+}
+
+/* HEADER */
+header{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 40px;
+    background:#111122;
+}
+
+.logo{
+    font-size:26px;
+    color:#A4FF3F;
+}
+
+nav a{
+    color:#EAEAEA;
+    text-decoration:none;
+    margin-left:20px;
+    font-size:14px;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    padding:60px 20px;
+    background:#00BFFF;
+    color:black;
+}
+
+.hero button{
+    padding:10px 20px;
+    background:#1E1E2F;
+    color:white;
+    border:none;
+    cursor:pointer;
+}
+
+/* CAROUSEL */
+.carousel{
+    width:100%;
+    overflow:hidden;
+    height:250px;
+}
+
+.slides{
+    display:flex;
+    width:300%;
+    animation:slide 12s infinite;
+}
+
+.slides img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+@keyframes slide{
+    0%{margin-left:0%;}
+    33%{margin-left:0%;}
+    40%{margin-left:-100%;}
+    66%{margin-left:-100%;}
+    73%{margin-left:-200%;}
+    100%{margin-left:-200%;}
+}
+
+/* EVENTS */
+.events{
+    padding:40px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.card{
+    background:#2A2A3D;
+    padding:20px;
+    width:300px;
+}
+
+.card button{
+    background:#A4FF3F;
+    border:none;
+    padding:8px;
+}
+
+/* LOGIN PAGE */
+.auth{
+    padding:60px 20px;
+    background:#111122;
+    display:flex;
+    justify-content:center;
+}
+
+.auth-box{
+    background:#2A2A3D;
+    padding:30px;
+    width:350px;
+}
+
+.tabs{
+    display:flex;
+}
+
+.tabs div{
+    flex:1;
+    text-align:center;
+    padding:10px;
+    background:#444;
+    cursor:pointer;
+}
+
+.tabs .active{
+    background:#00BFFF;
+    color:black;
+}
+
+.form{
+    display:none;
+    margin-top:20px;
+}
+
+.form input{
+    width:100%;
+    padding:8px;
+    margin-bottom:10px;
+}
+
+.form button{
+    width:100%;
+    padding:8px;
+    background:#00BFFF;
+    border:none;
+}
+
+.error{
+    font-size:12px;
+    color:#A4FF3F;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .events{
+        flex-direction:column;
+        align-items:center;
+    }
+}
+
+</style>
+
+<script>
+
+/* TAB SWITCH */
+function switchTab(tab){
+    document.getElementById("login").style.display="none";
+    document.getElementById("signup").style.display="none";
+
+    document.getElementById(tab).style.display="block";
+}
+
+/* LOGIN VALIDATION (minor logic issue) */
+function loginCheck(){
+    var email=document.getElementById("lEmail").value;
+    var pass=document.getElementById("lPass").value;
+    var error=document.getElementById("loginError");
+
+    if(email=="" || pass==""){
+        error.innerHTML="Fields cannot be empty";
+        return false;
+    }
+
+    alert("Login Successful");
+    return false;
+}
+
+/* SIGNUP VALIDATION (intentional issue) */
+function signupCheck(){
+    var p1=document.getElementById("sPass").value;
+    var p2=document.getElementById("sPass2").value;
+    var error=document.getElementById("signupError");
+
+    // LOGIC ERROR: checks length instead of matching
+    if(p1.length < 6){
+        error.innerHTML="Passwords do not match";
+        return false;
+    }
+
+    alert("Account Created");
+    return false;
+}
+
+</script>
+
+</head>
+
+<body>
+
+<header>
+    <div class="logo">EVENTGO</div>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#">Events</a>
+        <a href="#loginSection">Login</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Book Events. Feel Alive.</h1>
+    <p>Sports | Tech | Exhibitions | Entertainment</p>
+    <button>Explore Events</button>
+</section>
+
+<section class="carousel">
+    <!-- INTENTIONAL ACCESSIBILITY ISSUE: no alt text -->
+    <div class="slides">
+        <img src="https://picsum.photos/1000/250?1">
+        <img src="https://picsum.photos/1000/250?2">
+        <img src="https://picsum.photos/1000/250?3">
+    </div>
+</section>
+
+<section class="events">
+    <div class="card">
+        <h3>Gaming Expo</h3>
+        <p>Date: 20 June 2026</p>
+        <p>Location: Arena Hall</p>
+        <p>Price: $45</p>
+        <button>Book</button>
+    </div>
+
+    <div class="card">
+        <h3>Music Night</h3>
+        <p>Date: 5 July 2026</p>
+        <p>Location: City Center</p>
+        <p>Price: $30</p>
+        <button>Book</button>
+    </div>
+</section>
+
+<!-- LOGIN SECTION -->
+<section class="auth" id="loginSection">
+    <div class="auth-box">
+
+        <div class="tabs">
+            <!-- INTENTIONAL ISSUE: not keyboard accessible -->
+            <div onclick="switchTab('login')" class="active">Login</div>
+            <div onclick="switchTab('signup')">Sign Up</div>
+        </div>
+
+        <div id="login" class="form" style="display:block;">
+            <!-- INTENTIONAL ACCESSIBILITY ISSUE: no labels -->
+            <input type="text" id="lEmail" placeholder="Email">
+            <input type="password" id="lPass" placeholder="Password">
+            <div id="loginError" class="error"></div>
+            <button onclick="loginCheck()">Login</button>
+        </div>
+
+        <div id="signup" class="form">
+            <input type="text" placeholder="Full Name">
+            <input type="email">
+            <input type="password" id="sPass" placeholder="Password">
+            <input type="password" id="sPass2" placeholder="Confirm Password">
+            <div id="signupError" class="error"></div>
+            <button onclick="signupCheck()">Sign Up</button>
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>
